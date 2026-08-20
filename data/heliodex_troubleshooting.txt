@@ -1,0 +1,28 @@
+Heliodex Hub — Troubleshooting
+
+LED status indicators
+- Solid green: normal operation, all inverters reporting.
+- Blinking amber: the hub has lost the connection to one or more inverters.
+  Check that the inverter is powered on and within range, then wait up to two
+  minutes for the link to re-establish.
+- Solid red: internal fault. Contact support if it persists after a restart.
+
+Restarting the hub
+To restart the Heliodex Hub, hold the power button for 10 seconds until the
+display turns off, then release. The hub reboots automatically and normal
+monitoring resumes within a minute. Locally stored data is never lost during
+a restart.
+
+Factory reset
+If you need to return the hub to its out-of-the-box state, press and hold the
+recessed pinhole button on the back for 15 seconds. A factory reset erases
+Wi-Fi credentials and paired inverters, but data already exported or published
+over MQTT is unaffected.
+
+Common issues
+- Hub not visible in the app: make sure Bluetooth is enabled on your phone and
+  that you are within a few meters of the hub during pairing.
+- Wi-Fi network not listed: the hub only joins 2.4 GHz networks. Enable a
+  2.4 GHz band on your router or use the Ethernet port.
+- Production readings frozen: verify the inverter link LED, then restart the
+  hub using the 10-second power button hold.

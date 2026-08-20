@@ -1,0 +1,19 @@
+Heliodex Hub — Product Overview
+
+The Heliodex Hub (model HDX-200) is a home solar monitoring appliance that sits
+between your rooftop installation and your home network. A single hub can
+monitor up to three solar inverters at the same time, aggregating their
+production data into one dashboard.
+
+The hub has a 7-inch touch display for at-a-glance production stats and a
+built-in backup battery that keeps monitoring alive for up to 6 hours during a
+grid outage. All measurements are stored locally first, on a replaceable
+microSD card, so the device keeps working even without an internet connection.
+
+For integrations, the Heliodex Hub publishes live production and consumption
+readings over MQTT, which makes it easy to plug into home-automation systems.
+Historical data can be exported as CSV directly from the touch display.
+
+The HDX-200 ships with a 24-month limited warranty covering manufacturing
+defects. The warranty does not cover water damage or unauthorized firmware
+modifications.

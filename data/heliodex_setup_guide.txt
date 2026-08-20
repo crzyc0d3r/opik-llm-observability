@@ -1,0 +1,29 @@
+Heliodex Hub — Setup Guide
+
+1. Mount and power
+Place the hub within 10 meters of your primary inverter and connect the power
+adapter. The display lights up within a few seconds.
+
+2. Pair with the app
+Install the Heliodex Home app on your phone. Pairing happens over Bluetooth:
+open the app, tap "Add device", and hold your phone near the hub until the
+six-digit pairing code appears on the hub's display.
+
+3. Connect to Wi-Fi
+The Heliodex Hub supports 2.4 GHz Wi-Fi networks only; 5 GHz networks will not
+appear in the network list. Select your network in the app and enter the
+password. A wired Ethernet port is also available on the back of the hub if
+you prefer a cabled connection.
+
+4. Sign in to the hub
+The default admin password is printed on the label on the underside of the
+hub. You will be prompted to change it on first login.
+
+5. Update the firmware
+After the first connection, the hub checks for firmware updates automatically.
+A firmware update takes about 4 minutes, during which the display shows a
+progress ring. Do not unplug the hub while an update is in progress.
+
+6. Add your inverters
+In the app, choose "Add inverter" and select your inverter brand from the
+list. Repeat for each inverter — remember the hub supports up to three.

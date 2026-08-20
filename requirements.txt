@@ -1,0 +1,11 @@
+# Core observability SDK (open source: https://github.com/comet-ml/opik)
+opik>=2.0.0
+
+# LLM providers / clients
+openai>=1.50.0
+
+# Environment variable management
+python-dotenv>=1.0.0
+
+# RAG pipeline (scripts 04 and 05)
+llama-index>=0.12.0
