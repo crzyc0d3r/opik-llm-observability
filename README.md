@@ -1,4 +1,4 @@
-# opik-llm-observability
+# LLM observability with Opik
 
 A step-by-step, script-based walkthrough of **LLM observability and evaluation**
 with [Opik](https://github.com/comet-ml/opik), the open-source LLM evaluation
@@ -31,51 +31,19 @@ hosted Comet cloud. Everything here works with either.
 
 | File | Responsibility |
 | --- | --- |
-| `src/01_track_function.py` | Minimal tracing: `@track` on plain Python functions, nested spans, inputs/outputs/durations. |
-| `src/02_track_openai.py` | `track_openai(...)` around an OpenAI client; multimodal (text + image URL) call to `gpt-4o-mini` with token and cost tracking. |
-| `src/03_track_ollama.py` | Same integration pointed at a local Ollama server (`llama3.2:1b`) — private, fully local tracing. |
-| `src/04_rag_llamaindex.py` | LlamaIndex RAG pipeline over `data/` auto-traced via `LlamaIndexCallbackHandler`. |
-| `src/05_evaluate.py` | Opik dataset from `eval/test.csv` + LLM-as-a-judge evaluation with four RAG metrics (judge: `gpt-4o-mini`). |
+| [`src/01_track_function.py`](src/01_track_function.py) | Minimal tracing: `@track` on plain Python functions, nested spans, inputs/outputs/durations. |
+| [`src/02_track_openai.py`](src/02_track_openai.py) | `track_openai(...)` around an OpenAI client; multimodal (text + image URL) call to `gpt-4o-mini` with token and cost tracking. |
+| [`src/03_track_ollama.py`](src/03_track_ollama.py) | Same integration pointed at a local Ollama server (`llama3.2:1b`) — private, fully local tracing. |
+| [`src/04_rag_llamaindex.py`](src/04_rag_llamaindex.py) | LlamaIndex RAG pipeline over `data/` auto-traced via `LlamaIndexCallbackHandler`. |
+| [`src/05_evaluate.py`](src/05_evaluate.py) | Opik dataset from `eval/test.csv` + LLM-as-a-judge evaluation with four RAG metrics (judge: `gpt-4o-mini`). |
 | `data/*.txt` | Three short knowledge-base documents for a fictitious product (the "Heliodex Hub") used by the RAG pipeline. |
-| `eval/test.csv` | Five question/answer/context rows grounded in the `data/` documents. |
-| `.env.example` | Placeholder environment variables (`OPIK_API_KEY`, `OPENAI_API_KEY`). |
-| `requirements.txt` | Python dependencies. |
+| [`eval/test.csv`](eval/test.csv) | Five question/answer/context rows grounded in the `data/` documents. |
+| [`.env.example`](.env.example) | Placeholder environment variables (`OPIK_API_KEY`, `OPENAI_API_KEY`). |
+| [`requirements.txt`](requirements.txt) | Python dependencies. |
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    subgraph app["Your application code"]
-        F["Plain Python functions<br/>@track"]
-        O["OpenAI client<br/>track_openai"]
-        L["Ollama (OpenAI-compatible)<br/>track_openai"]
-        R["LlamaIndex RAG pipeline<br/>LlamaIndexCallbackHandler"]
-    end
-
-    subgraph rag["RAG path"]
-        D["data/ (.txt docs)"] --> IX["VectorStoreIndex"]
-        IX --> QE["Query engine"]
-    end
-
-    QE --> R
-
-    F --> SDK["Opik SDK"]
-    O --> SDK
-    L --> SDK
-    R --> SDK
-
-    SDK --> BE["Opik backend<br/>(self-hosted or Comet cloud)"]
-
-    BE --> P["Projects<br/>traces, spans, tokens, cost"]
-    BE --> DS["Datasets<br/>versioned Q/A items"]
-    BE --> EX["Experiments<br/>LLM-as-a-judge scores"]
-
-    CSV["eval/test.csv"] --> DS
-    QE --> APP["my_llm_application (@track)"]
-    APP --> EV["evaluate(...)<br/>Hallucination, AnswerRelevance,<br/>ContextPrecision, ContextRecall<br/>judge: gpt-4o-mini"]
-    DS --> EV
-    EV --> EX
-```
+![LLM observability with Opik · Architecture and data flow](docs/architecture.svg)
 
 ## Setup
 
